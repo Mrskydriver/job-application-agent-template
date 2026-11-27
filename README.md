@@ -43,6 +43,8 @@ Features added on top of the original framework:
 4. Run `/setup` and answer the questions. Put your own documents (CV, certificates, references) in `documents/`: that folder is ignored by git.
 5. Run `/scrape`, pick a posting, then `/apply <url>`.
 
+What to prepare, where the rules live and an example profile: [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+
 ## Kurzanleitung (Deutsch)
 
 1. Auf GitHub **Use this template -> Create a new repository**, Sichtbarkeit **Private** wählen.
