@@ -1,0 +1,86 @@
+% Shared, single-column typography for the stock CV and cover letter.
+% Set \ApplicationFontPath before loading this file. The bundled Lato files
+% make the result reproducible without system font installation.
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\setmainfont[
+  Path=\ApplicationFontPath,
+  UprightFont=Lato-Reg.ttf,
+  BoldFont=Lato-Bol.ttf,
+  ItalicFont=Lato-RegIta.ttf,
+  BoldItalicFont=Lato-BolIta.ttf
+]{Lato-Reg.ttf}
+\definecolor{apptext}{HTML}{202A32}
+\definecolor{appaccent}{HTML}{254B65}
+\definecolor{appmuted}{HTML}{4D5961}
+\definecolor{appline}{HTML}{CCD5DB}
+\geometry{a4paper,left=20mm,right=20mm,top=19mm,bottom=19mm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=1.5em
+\color{apptext}
+\urlstyle{same}
+
+\newcommand{\applicationheader}[3]{%
+  {\color{appaccent}\fontsize{26}{30}\selectfont\bfseries #1\par}%
+  \vspace{4pt}%
+  {\color{appmuted}\fontsize{9.5}{12.5}\selectfont #2\par #3\par}%
+  \vspace{9pt}%
+  {\color{appline}\noindent\rule{\linewidth}{0.5pt}\par}%
+  \vspace{4pt}%
+}
+% Header with a portrait on the right; #2 holds the contact lines, separated by \\.
+\newcommand{\applicationheaderphoto}[3]{%
+  \noindent
+  \begin{minipage}[b]{\dimexpr\linewidth-34mm\relax}%
+    {\color{appaccent}\fontsize{26}{30}\selectfont\bfseries #1\par}%
+    \vspace{6pt}%
+    {\color{appmuted}\fontsize{9.5}{13.5}\selectfont #2\par}%
+  \end{minipage}\hfill
+  \begin{minipage}[b]{30mm}%
+    \includegraphics[width=30mm]{#3}%
+  \end{minipage}\par
+  \vspace{9pt}%
+  {\color{appline}\noindent\rule{\linewidth}{0.5pt}\par}%
+  \vspace{4pt}%
+}
+\newcommand{\applicationbodycv}{\fontsize{10.5}{14}\selectfont\raggedright}
+\newcommand{\applicationbodyletter}{\fontsize{11}{16}\selectfont\raggedright}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{13pt}%
+  \needspace{5\baselineskip}%
+  {\color{appaccent}\fontsize{12}{15}\selectfont\bfseries #1\par}%
+  \vspace{5pt}%
+}
+\newcommand{\cvrole}[4]{%
+  \par\addvspace{6pt}%
+  \needspace{3\baselineskip}%
+  {\bfseries #1\hfill{\color{appmuted}\fontsize{9.3}{12}\selectfont #2}\par}%
+  {\itshape #3\hfill{\color{appmuted}\fontsize{9.3}{12}\selectfont #4}\par}%
+  \vspace{2pt}%
+}
+\newenvironment{cvbullets}{%
+  \setlength{\leftmargini}{1.25em}%
+  \begin{itemize}%
+  \setlength{\topsep}{4pt}%
+  \setlength{\itemsep}{3pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
+}{\end{itemize}}
+\newcommand{\cvfact}[2]{\par\addvspace{4pt}\textbf{#1}\enspace #2\par}
+% One-line entry led by a short muted detail, e.g. a year and a certificate. A
+% right-aligned year column was extracted beside the wrong lines.
+% Wrapped lines hang under the text, not under the year (hanging indent).
+\newcommand{\cvline}[2]{\par\addvspace{3pt}\hangindent=11mm\hangafter=1\noindent\makebox[11mm][l]{\color{appmuted}#2}#1\par}
+% Label plus value on one text run, e.g. a language and its level. A wide label
+% column made PDF text extraction pair labels with the wrong values.
+\newcommand{\cvpair}[2]{\par\addvspace{3pt}{\bfseries #1:}\enspace #2\par}
+\newcommand{\letterparagraph}[1]{\par #1\par\vspace{11pt}}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "active_profile_id": "local_expanded",
+  "shared_policy": "../job-application-assistant/01-candidate-profile.md",
+  "query_library": "search-queries.md",
+  "profiles": {
+    "international_original": {
+      "label": "International - commercial-first",
+      "description": "Commercial project, procurement and supplier roles: local commute lane, worldwide remote with travel and an optional approved relocation lane. Shared workload and exclusion rules from the profile still apply.",
+      "enabled_lanes": [
+        "LOCAL_SWITZERLAND_TRAVEL",
+        "GLOBAL_REMOTE_WITH_TRAVEL",
+        "ASIA_RELOCATION_WITH_TRAVEL"
+      ],
+      "role_groups": [
+        "procurement_supplier",
+        "commercial_projects",
+        "mixed_supplier_quality",
+        "selective_engineer"
+      ]
+    },
+    "local_expanded": {
+      "label": "Local - expanded",
+      "description": "Local commute lane only (commute rule and extra eligible places come from the candidate profile): procurement and project roles plus sales, customer/product management, service project coordination and business-led digital, low-code and AI automation roles.",
+      "enabled_lanes": [
+        "LOCAL_SWITZERLAND_TRAVEL"
+      ],
+      "role_groups": [
+        "procurement_supplier",
+        "commercial_projects",
+        "customer_service_projects",
+        "sales_accounts_products",
+        "digital_automation",
+        "mixed_supplier_quality",
+        "selective_engineer"
+      ]
+    }
+  }
+}

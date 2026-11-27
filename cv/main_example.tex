@@ -1,0 +1,45 @@
+% Stock one-column CV structure. Replace placeholders only with sourced facts.
+% Compile from cv/ with lualatex -interaction=nonstopmode -halt-on-error main_example.tex
+\documentclass[11pt,a4paper]{article}
+\def\ApplicationFontPath{../cover_letters/OpenFonts/fonts/lato/}
+\input{../templates/application_style.tex}
+\hypersetup{pdftitle={[First] [Last] - CV}}
+\begin{document}
+\applicationbodycv
+\applicationheader{[First] [Last]}{[Your Address, City, Country] \quad|\quad [+XX XXXXXXXXXX] \quad|\quad \href{mailto:[your.email@example.com]}{[your.email@example.com]}}{\href{https://example.com/profile}{[your-profile-url]}}
+
+\cvsection{Profile}
+[Two or three concise sentences linking verified experience to the target role.]
+
+\cvsection{Professional Experience}
+\cvrole{[Company]}{[City, Country]}{[Job Title]}{[Month Year - present]}
+\begin{cvbullets}
+\item {[Achievement or responsibility one, grounded in the canonical profile.]}
+\item {[Achievement or responsibility two, grounded in the canonical profile.]}
+\item {[Achievement or responsibility three, grounded in the canonical profile.]}
+\item {[Achievement or responsibility four, grounded in the canonical profile.]}
+\item {[Achievement or responsibility five, grounded in the canonical profile.]}
+\end{cvbullets}
+
+\newpage
+\cvsection{Earlier Professional Experience}
+\cvrole{[Earlier Company]}{[City, Country]}{[Earlier Job Title]}{[Month Year - Month Year]}
+\begin{cvbullets}
+\item {[Relevant earlier achievement or responsibility.]}
+\item {[A distinct relevant earlier achievement or responsibility.]}
+\end{cvbullets}
+
+\cvsection{Education}
+\cvrole{[Institution]}{[City, Country]}{[Degree, in progress if applicable]}{[Dates]}
+[Completion status or specialization when useful.]
+
+\cvsection{Certifications and Training}
+\cvfact{[Qualification]:}{[Issuer, year, and concise relevant detail.]}
+
+\cvsection{Skills and Languages}
+\cvfact{Relevant methods:}{[A short verified skills index; do not repeat the role bullets.]}
+\cvfact{Tools:}{[Only verified tools relevant to the role.]}
+\cvfact{Languages:}{[Only verified languages and levels.]}
+\cvsection{Additional Information}
+\cvfact{Availability:}{[Confirmed work percentage, only when useful to this role.]}
+\end{document}

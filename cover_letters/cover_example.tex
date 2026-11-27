@@ -1,0 +1,22 @@
+% Stock cover letter structure. Create only after the cover-letter decision.
+% Compile from cover_letters/ with xelatex -interaction=nonstopmode -halt-on-error cover_example.tex
+\documentclass{cover}
+\begin{document}
+\applicationbodyletter
+\applicationheader{[YOUR NAME]}{[Your city, country] \quad|\quad [+XX XXXXXXXXXX] \quad|\quad \href{mailto:your.email@example.com}{your.email@example.com}}{\href{https://example.com/profile}{[your-profile-url]}}
+
+\vspace{15pt}
+{\color{appmuted}\fontsize{9.5}{12}\selectfont [Date]\par}
+\vspace{13pt}
+{\color{appaccent}\fontsize{15}{19}\selectfont\bfseries [Role title]\par}
+{\color{appmuted}\fontsize{10}{14}\selectfont [Company] \quad|\quad [Requisition if known]\par}
+\vspace{20pt}
+
+Dear [Hiring Manager / Team],\par\vspace{12pt}
+\letterparagraph{[Opening: the concrete role and strongest verified connection to it.]}
+\letterparagraph{[Additional value: one or two supported examples that explain something the CV alone does not.]}
+\letterparagraph{[When relevant, explain a material gap or practical arrangement honestly and briefly.]}
+
+Kind regards,\par\vspace{19pt}
+\textbf{[YOUR NAME]}
+\end{document}
